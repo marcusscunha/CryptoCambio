@@ -1,0 +1,90 @@
+# ==========================================================================
+# Configuração da aplicação Câmbio Crypto
+# ==========================================================================
+spring:
+  application:
+    name: cambio-crypto
+
+  # Importa o arquivo .env (não versionado) como fonte de propriedades.
+  # Copie .env.example para .env e ajuste os valores antes de rodar.
+  config:
+    import: optional:file:.env[.properties]
+
+  # Conexão com o banco PostgreSQL (credenciais vêm do .env / variáveis de ambiente)
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/cambiocrypto}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA/Hibernate: 'validate' confere se o schema do banco bate com as entidades
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: true
+    open-in-view: false
+
+  # Flyway aplica as migrations de banco (classpath:db/migration) na inicialização
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Jackson: datas em ISO-8601 e campos nulos omitidos do JSON
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# Integração com a API pública do CoinGecko
+coingecko:
+  base-url: ${COINGECKO_BASE_URL:https://api.coingecko.com/api/v3}
+  connect-timeout-ms: 5000
+  read-timeout-ms: 10000
+
+# Servidor HTTP
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Documentação da API (Swagger UI / OpenAPI)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# Logs: nível por pacote, formato do console e arquivo de log
+logging:
+  level:
+    br.com.cambiocrypto: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+  file:
+    name: logs/cambio-crypto.log
+
+# Monitoramento via Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Conteúdo exibido em /actuator/info
+info:
+  app:
+    name: Câmbio Crypto API
+    description: API REST de transações de câmbio cripto integrada ao CoinGecko
+    version: 0.0.1-SNAPSHOT

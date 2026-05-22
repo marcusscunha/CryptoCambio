@@ -1,0 +1,15 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6E40FF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="#0E0726"/>
+  <polyline points="35,175 75,155 110,125 145,80 195,40" stroke="url(#g3)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="195,40 170,48 182,58 175,72" fill="#00E5FF"/>
+  <circle cx="75" cy="155" r="4" fill="#6E40FF"/>
+  <circle cx="110" cy="125" r="4" fill="#9B6DFF"/>
+  <circle cx="145" cy="80" r="4" fill="#00E5FF"/>
+  <text x="120" y="215" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="url(#g3)" text-anchor="middle" letter-spacing="3">LANÇA</text>
+</svg>

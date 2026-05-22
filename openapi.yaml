@@ -1,0 +1,407 @@
+openapi: 3.0.3
+info:
+  title: Câmbio Crypto API
+  description: |
+    API REST para registro de transações de câmbio cripto, integrada com a API pública do CoinGecko.
+
+    **Como autenticar:**
+    1. Use `POST /api/v1/auth/register` ou `POST /api/v1/auth/login` para obter um token.
+    2. Clique em **Authorize** no topo da página e cole o valor do `accessToken` (sem o prefixo `Bearer`).
+    3. Agora você pode chamar os demais endpoints.
+  version: v1
+  contact:
+    name: Câmbio Crypto
+    email: contato@cambio.crypto
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:8080
+    description: Local
+tags:
+  - name: Auth
+    description: Endpoints de autenticação (públicos)
+  - name: Transactions
+    description: CRUD de transações de câmbio (requer JWT)
+  - name: Quotes (CoinGecko)
+    description: Proxy para a API pública do CoinGecko (requer JWT)
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/auth/register:
+    post:
+      tags: [Auth]
+      summary: Registra um novo usuário
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '422':
+          description: Dados inválidos ou username/email já em uso
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Autentica e devolve token JWT
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Credenciais inválidas
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+
+  /api/v1/transactions:
+    get:
+      tags: [Transactions]
+      summary: Lista paginada de transações do usuário autenticado
+      parameters:
+        - { name: type,          in: query, schema: { $ref: '#/components/schemas/TransactionType' } }
+        - { name: cryptoId,      in: query, schema: { type: string, example: bitcoin } }
+        - { name: fiatCurrency,  in: query, schema: { type: string, example: BRL } }
+        - { name: from,          in: query, schema: { type: string, format: date-time, example: '2026-01-01T00:00:00Z' } }
+        - { name: to,            in: query, schema: { type: string, format: date-time, example: '2026-12-31T23:59:59Z' } }
+        - { name: page,          in: query, schema: { type: integer, default: 0, minimum: 0 } }
+        - { name: size,          in: query, schema: { type: integer, default: 20, minimum: 1, maximum: 200 } }
+        - name: sort
+          in: query
+          description: 'Campo,direção. Whitelist: transactionDate, createdAt, updatedAt, cryptoId, fiatAmount, type'
+          schema: { type: string, example: 'transactionDate,desc' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageOfTransaction'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+    post:
+      tags: [Transactions]
+      summary: Cria uma nova transação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+      responses:
+        '201':
+          description: Criada
+          headers:
+            Location:
+              description: URL do recurso criado
+              schema: { type: string, format: uri }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /api/v1/transactions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+
+    get:
+      tags: [Transactions]
+      summary: Busca uma transação por ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+    put:
+      tags: [Transactions]
+      summary: Substitui completamente uma transação (idempotente)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+
+    patch:
+      tags: [Transactions]
+      summary: Atualiza parcialmente uma transação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionPatchRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+
+    delete:
+      tags: [Transactions]
+      summary: Remove uma transação
+      responses:
+        '204':
+          description: Removida
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/quotes:
+    get:
+      tags: [Quotes (CoinGecko)]
+      summary: Cotação atual de uma ou mais criptos em uma ou mais moedas fiat
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          description: IDs CoinGecko separados por vírgula
+          schema: { type: string, example: 'bitcoin,ethereum' }
+        - name: vsCurrencies
+          in: query
+          required: true
+          description: Códigos de moeda separados por vírgula
+          schema: { type: string, example: 'brl,usd' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: object
+                  additionalProperties:
+                    type: number
+                    format: double
+                example:
+                  bitcoin:  { brl: 380000.12, usd: 65800.50 }
+                  ethereum: { brl:  18500.00, usd:  3200.00 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+
+  /api/v1/coins:
+    get:
+      tags: [Quotes (CoinGecko)]
+      summary: Lista todas as criptomoedas disponíveis no CoinGecko
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CoinListItem'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token obtido em /api/v1/auth/login
+
+  responses:
+    BadRequest:
+      description: Requisição malformada
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+    Unauthorized:
+      description: Token ausente, inválido ou expirado
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+    NotFound:
+      description: Recurso não encontrado
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+    UnprocessableEntity:
+      description: Validação falhou
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+    BadGateway:
+      description: Falha ao comunicar com a CoinGecko
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [username, email, password]
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 60
+          pattern: '^[a-zA-Z0-9._-]+$'
+          example: marcu
+        email:
+          type: string
+          format: email
+          maxLength: 160
+          example: marcu@example.com
+        password:
+          type: string
+          minLength: 8
+          maxLength: 100
+          example: senhaForte123
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, example: marcu }
+        password: { type: string, example: senhaForte123 }
+
+    AuthResponse:
+      type: object
+      properties:
+        accessToken: { type: string, example: 'eyJhbGciOiJIUzI1NiJ9...' }
+        tokenType:   { type: string, example: 'Bearer' }
+        expiresInMs: { type: integer, format: int64, example: 86400000 }
+        username:    { type: string, example: marcu }
+
+    TransactionType:
+      type: string
+      enum: [BUY, SELL]
+
+    TransactionRequest:
+      type: object
+      required: [type, cryptoId, cryptoSymbol, cryptoAmount, fiatCurrency, fiatAmount, unitPrice, transactionDate]
+      properties:
+        type:            { $ref: '#/components/schemas/TransactionType' }
+        cryptoId:        { type: string, maxLength: 60, example: bitcoin }
+        cryptoSymbol:    { type: string, maxLength: 20, example: BTC }
+        cryptoAmount:    { type: string, pattern: '^\d+(\.\d{1,18})?$', example: '0.01234567' }
+        fiatCurrency:    { type: string, pattern: '^[A-Z]{3}$', example: BRL }
+        fiatAmount:      { type: string, pattern: '^\d+(\.\d{1,4})?$', example: '4700.00' }
+        unitPrice:       { type: string, pattern: '^\d+(\.\d{1,8})?$', example: '380000.00' }
+        transactionDate: { type: string, format: date-time, example: '2026-05-14T10:00:00Z' }
+        notes:           { type: string, maxLength: 500, nullable: true, example: 'Compra após queda' }
+
+    TransactionPatchRequest:
+      type: object
+      description: Todos os campos são opcionais. Campos null não sobrescrevem.
+      properties:
+        type:            { $ref: '#/components/schemas/TransactionType' }
+        cryptoId:        { type: string, maxLength: 60 }
+        cryptoSymbol:    { type: string, maxLength: 20 }
+        cryptoAmount:    { type: string, pattern: '^\d+(\.\d{1,18})?$' }
+        fiatCurrency:    { type: string, pattern: '^[A-Z]{3}$' }
+        fiatAmount:      { type: string, pattern: '^\d+(\.\d{1,4})?$' }
+        unitPrice:       { type: string, pattern: '^\d+(\.\d{1,8})?$' }
+        transactionDate: { type: string, format: date-time }
+        notes:           { type: string, maxLength: 500 }
+
+    TransactionResponse:
+      type: object
+      properties:
+        id:              { type: string, format: uuid }
+        type:            { $ref: '#/components/schemas/TransactionType' }
+        cryptoId:        { type: string, example: bitcoin }
+        cryptoSymbol:    { type: string, example: BTC }
+        cryptoAmount:    { type: string, example: '0.01234567' }
+        fiatCurrency:    { type: string, example: BRL }
+        fiatAmount:      { type: string, example: '4700.0000' }
+        unitPrice:       { type: string, example: '380000.00000000' }
+        transactionDate: { type: string, format: date-time }
+        notes:           { type: string, nullable: true }
+        createdAt:       { type: string, format: date-time }
+        updatedAt:       { type: string, format: date-time }
+
+    PageOfTransaction:
+      type: object
+      properties:
+        content:
+          type: array
+          items: { $ref: '#/components/schemas/TransactionResponse' }
+        page:          { type: integer, example: 0 }
+        size:          { type: integer, example: 20 }
+        totalElements: { type: integer, format: int64, example: 42 }
+        totalPages:    { type: integer, example: 3 }
+        first:         { type: boolean }
+        last:          { type: boolean }
+
+    CoinListItem:
+      type: object
+      properties:
+        id:     { type: string, example: bitcoin }
+        symbol: { type: string, example: btc }
+        name:   { type: string, example: Bitcoin }
+
+    ProblemDetail:
+      type: object
+      description: Resposta de erro padrão (RFC 7807)
+      properties:
+        type:      { type: string, format: uri, example: 'about:blank' }
+        title:     { type: string, example: 'Recurso não encontrado' }
+        status:    { type: integer, example: 404 }
+        detail:    { type: string, example: 'Transação não encontrada: 8f2c-...' }
+        instance:  { type: string, format: uri, example: '/api/v1/transactions/8f2c-...' }
+        timestamp: { type: string, format: date-time }
+        errors:
+          type: array
+          description: Presente em erros de validação (422)
+          items:
+            type: object
+            properties:
+              field:   { type: string }
+              message: { type: string }

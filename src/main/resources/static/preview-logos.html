@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lança — Galeria de Logos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 32px;
+      background: #f4f5f7;
+      color: #1f2933;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: -0.5px;
+    }
+    p.lead { margin: 0 0 32px; color: #5f6c7b; max-width: 720px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #eef0f4;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: #5f6c7b;
+      margin: 0;
+    }
+    .palette {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 8px;
+      vertical-align: middle;
+    }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .preview-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .preview-cell {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+    .preview-cell.light { background: #ffffff; }
+    .preview-cell.dark  { background: #111827; }
+    .preview-cell img { display: block; max-width: 100%; height: auto; }
+    .sizes-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 20px;
+      border-top: 1px solid #eef0f4;
+      background: #fafbfc;
+    }
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #5f6c7b;
+    }
+    .size-item img { display: block; }
+    footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid #dfe3e8;
+      color: #5f6c7b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lança — Galeria de Logos</h1>
+  <p class="lead">6 conceitos visuais para a marca <strong>Lança</strong>. Cada cartão mostra a logo em fundo claro e escuro, mais previews em 64&nbsp;px e 24&nbsp;px para validar legibilidade em UI e favicon.</p>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">1 — Lança Vertical Premium</p>
+        <p class="card-sub">Sóbrio · fintech tradicional · confiança</p>
+        <span class="palette">
+          <span class="swatch" style="background:#0A2540" title="#0A2540"></span>
+          <span class="swatch" style="background:#FFD700" title="#FFD700"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-1-premium.svg" width="200" alt="Logo 1"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-1-premium.svg" width="200" alt="Logo 1"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-1-premium.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-1-premium.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-1-premium.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-1-premium.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">2 — L Geométrico Tech</p>
+        <p class="card-sub">Tech · cripto-nativo · agressivo</p>
+        <span class="palette">
+          <span class="swatch" style="background:#0D0D0D" title="#0D0D0D"></span>
+          <span class="swatch" style="background:#00FF88" title="#00FF88"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-2-tech.svg" width="200" alt="Logo 2"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-2-tech.svg" width="200" alt="Logo 2"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-2-tech.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-2-tech.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-2-tech.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-2-tech.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">3 — Lança Gráfico Ascendente</p>
+        <p class="card-sub">Moderno · dinâmico · vibrante</p>
+        <span class="palette">
+          <span class="swatch" style="background:#0E0726" title="#0E0726"></span>
+          <span class="swatch" style="background:#6E40FF" title="#6E40FF"></span>
+          <span class="swatch" style="background:#00E5FF" title="#00E5FF"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-3-grafico.svg" width="200" alt="Logo 3"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-3-grafico.svg" width="200" alt="Logo 3"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-3-grafico.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-3-grafico.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-3-grafico.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-3-grafico.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">4 — Lança Diagonal Minimalista</p>
+        <p class="card-sub">Atemporal · editorial · premium minimal</p>
+        <span class="palette">
+          <span class="swatch" style="background:#FFFFFF" title="#FFFFFF"></span>
+          <span class="swatch" style="background:#000000" title="#000000"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-4-minimal.svg" width="200" alt="Logo 4"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-4-minimal.svg" width="200" alt="Logo 4"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-4-minimal.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-4-minimal.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-4-minimal.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-4-minimal.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">5 — Lança Hexagonal Crypto</p>
+        <p class="card-sub">Blockchain · robusto · cripto-nativo</p>
+        <span class="palette">
+          <span class="swatch" style="background:#0A0E27" title="#0A0E27"></span>
+          <span class="swatch" style="background:#F7931A" title="#F7931A"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-5-hexagonal.svg" width="200" alt="Logo 5"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-5-hexagonal.svg" width="200" alt="Logo 5"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-5-hexagonal.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-5-hexagonal.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-5-hexagonal.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-5-hexagonal.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-header">
+        <p class="card-title">6 — Lança Dupla Espelhada</p>
+        <p class="card-sub">Movimento · câmbio · exchange / troca</p>
+        <span class="palette">
+          <span class="swatch" style="background:#1F2933" title="#1F2933"></span>
+          <span class="swatch" style="background:#FF4D5E" title="#FF4D5E"></span>
+          <span class="swatch" style="background:#FFFFFF" title="#FFFFFF"></span>
+        </span>
+      </div>
+      <div class="preview-row">
+        <div class="preview-cell light"><img src="images/logo-lanca-6-dupla.svg" width="200" alt="Logo 6"></div>
+        <div class="preview-cell dark"><img src="images/logo-lanca-6-dupla.svg" width="200" alt="Logo 6"></div>
+      </div>
+      <div class="sizes-row">
+        <div class="size-item"><img src="images/logo-lanca-6-dupla.svg" width="64" alt=""><span>64 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-6-dupla.svg" width="32" alt=""><span>32 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-6-dupla.svg" width="24" alt=""><span>24 px</span></div>
+        <div class="size-item"><img src="images/logo-lanca-6-dupla.svg" width="16" alt=""><span>16 px (favicon)</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Galeria estática. Abrir direto no navegador ou rodar o Spring Boot e acessar <code>/preview-logos.html</code>.<br>
+    Após escolher o vencedor, posso renomear para <code>logo-lanca.svg</code> e gerar variações (monocromática, favicon dedicado, etc.).
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" fill="#0A0E27"/>
+  <polygon points="120,35 185,75 185,155 120,195 55,155 55,75" fill="none" stroke="#F7931A" stroke-width="4"/>
+  <path d="M120 60 L138 105 L128 105 L128 165 L112 165 L112 105 L102 105 Z" fill="#F7931A"/>
+  <text x="120" y="225" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#F7931A" text-anchor="middle" letter-spacing="5">LANÇA</text>
+</svg>

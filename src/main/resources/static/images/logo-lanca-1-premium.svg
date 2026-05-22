@@ -1,0 +1,6 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" fill="#0A2540"/>
+  <path d="M120 35 L145 95 L128 95 L128 175 L112 175 L112 95 L95 95 Z" fill="#FFD700"/>
+  <rect x="116" y="175" width="8" height="20" fill="#FFD700"/>
+  <text x="120" y="220" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#FFD700" text-anchor="middle" letter-spacing="6">LANÇA</text>
+</svg>
